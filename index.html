@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список для чтения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="eyebrow">ЛИЧНАЯ БИБЛИОТЕКА</div>
+      <h1>Список для чтения</h1>
+      <p class="subtitle">Сохраняйте книги, отмечайте прочитанное и возвращайтесь к своим планам.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">Новая запись</h2>
+      <form id="book-form" class="entry-form">
+        <label class="sr-only" for="book-title">Название книги</label>
+        <input id="book-title" name="title" type="text" maxlength="160"
+               placeholder="Например, «Мастер и Маргарита»" autocomplete="off">
+        <button type="submit" class="add-button">Добавить</button>
+      </form>
+      <p id="form-message" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-title">
+      <div class="list-heading">
+        <div>
+          <div class="eyebrow">ВАША ПОДБОРКА</div>
+          <h2 id="list-title">Книги <span id="book-count" class="count">0</span></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр записей">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="filter" data-filter="unread" aria-pressed="false">К прочтению</button>
+          <button type="button" class="filter" data-filter="read" aria-pressed="false">Прочитано</button>
+        </div>
+      </div>
+      <ul id="book-list" class="book-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✦</span>
+        <p id="empty-message">Список пока пуст</p>
+        <span class="empty-hint">Добавьте первую книгу — она появится здесь.</span>
+      </div>
+    </section>
+
+    <footer class="footer">Ваш список хранится в этом браузере</footer>
+    <div id="storage-warning" class="storage-warning" role="status" aria-live="polite" hidden></div>
+  </main>
+</body>
+</html>
